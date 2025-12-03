@@ -1,0 +1,361 @@
+/* Index Page Styles */
+
+.hero-section {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2.5rem;
+    border-radius: 0.5rem;
+    margin: 1.25rem 10rem;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.4) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBdjN31kIt8-GmHFFFkIU2RFBT_PrJloQw-hwgf4gVst6rMcvOj8Hd8iJrSpngwc5o1HzQCV6vV_HcPCUIh2i0Cgwry57Joshib3YyNAJ7n08NBXR88clDKJU3sd-QSdt5DgiEgu1AD9zu9LJii8UPK3GCACFS33wC3Wqxyn5Bok7XatEFR6jkzOd5jaRg8q85Ryq715WG4FSkyxls22Rdcud9wb-w-QyXKljb8H67x8fXSEDYZcUsJnv-hFQcFVJWndcvxx3q0OvU");
+}
+
+.hero-title {
+    color: white;
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+}
+
+.hero-subtitle {
+    color: white;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.objectives-section {
+    padding: 2rem 10rem;
+}
+
+.objectives-title {
+    color: #101c0d;
+    font-size: 1.375rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.objectives-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.objective-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    background-color: #f9fcf8;
+    border: 1px solid #d4e9ce;
+    border-radius: 0.75rem;
+    transition: box-shadow 0.3s ease;
+}
+
+.objective-card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.objective-icon {
+    color: #101c0d;
+}
+
+.objective-title {
+    color: #101c0d;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.objective-text {
+    color: #5b9e47;
+    font-size: 0.875rem;
+}
+
+.features-section {
+    padding: 2rem 10rem;
+}
+
+.features-title {
+    color: #101c0d;
+    font-size: 1.375rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.feature-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    background-color: #f9fcf8;
+    border: 1px solid #d4e9ce;
+    border-radius: 0.75rem;
+    transition: box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.video-section {
+    padding: 1.5rem 10rem;
+}
+
+.video-title {
+    color: #101c0d;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.video-wrapper {
+    width: 100%;
+    max-width: 48rem;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    background-color: #000;
+    min-height: 300px;
+}
+
+.video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.cta-section {
+    padding: 3rem 10rem 5rem;
+    text-align: center;
+}
+
+.cta-title {
+    color: #101c0d;
+    font-size: 2rem;
+    font-weight: 700;
+    max-width: 720px;
+    margin: 0 auto 0.5rem;
+}
+
+.cta-subtitle {
+    color: #5b9e47;
+    font-size: 1rem;
+    max-width: 720px;
+    margin: 0 auto 1.5rem;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.team-section {
+    padding: 2rem 10rem;
+}
+
+.team-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.team-title {
+    color: #101c0d;
+    font-size: 1.375rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.team-subtitle {
+    color: #5b9e47;
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.team-card {
+    background-color: white;
+    border: 1px solid #d4e9ce;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.team-card:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+}
+
+.team-photo {
+    width: 6rem;
+    height: 6rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #32c705;
+    margin-bottom: 1rem;
+}
+
+.team-name {
+    color: #101c0d;
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.team-description {
+    color: #5b9e47;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+.footer-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-logo-section img {
+    height: 3rem;
+    object-fit: contain;
+    margin-bottom: 1rem;
+    border-radius: 0.25rem;
+}
+
+.footer-description {
+    color: #9ca3af;
+    font-size: 0.875rem;
+}
+
+.footer-column-title {
+    color: #32c705;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.footer-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.footer-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #9ca3af;
+    font-size: 0.875rem;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-icon {
+    background-color: #374151;
+    padding: 0.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+.social-icon:hover {
+    background-color: #32c705;
+}
+
+.footer-support {
+    margin-top: 1rem;
+}
+
+.footer-support-label {
+    color: #9ca3af;
+    font-size: 0.75rem;
+}
+
+.footer-support-email {
+    color: #d1d5db;
+    font-size: 0.875rem;
+}
+
+.footer-divider {
+    border-top: 1px solid #374151;
+    margin-top: 2rem;
+    padding-top: 2rem;
+}
+
+.footer-bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer-copyright {
+    color: #9ca3af;
+    font-size: 0.875rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footer-links a {
+    color: #9ca3af;
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #32c705;
+}
+
+@media (max-width: 768px) {
+    .hero-section,
+    .objectives-section,
+    .features-section,
+    .video-section,
+    .cta-section,
+    .team-section {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .objectives-grid,
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}

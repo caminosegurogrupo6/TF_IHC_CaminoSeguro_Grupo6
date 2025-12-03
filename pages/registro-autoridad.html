@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Autoridades - CaminoSeguro</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?display=swap&family=Inter:wght@400;500;700;900&family=Noto+Sans:wght@400;500;700;900">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M13.8261 17.4264C16.7203 18.1174 20.2244 18.5217 24 18.5217C27.7756 18.5217 31.2797 18.1174 34.1739 17.4264C36.9144 16.7722 39.9967 15.2331 41.3563 14.1648L24.8486 40.6391C24.4571 41.267 23.5429 41.267 23.1514 40.6391L6.64374 14.1648C8.00331 15.2331 11.0856 16.7722 13.8261 17.4264Z' fill='%230d59f2'/%3E%3C/svg%3E">
+</head>
+<body class="register-page">
+    <header class="header">
+        <a href="../index.html" class="header-logo">
+            <img src="../imagenes/logoconnombre.jpeg" alt="CaminoSeguro">
+        </a>
+        <nav class="header-nav">
+            <a href="../index.html" class="header-nav-link">Inicio</a>
+            <a href="registro.html" class="header-nav-link">Registro Usuario</a>
+        </nav>
+        <div class="header-actions">
+            <a href="login-autoridad.html" class="btn btn-secondary">Iniciar Sesión</a>
+        </div>
+    </header>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2 class="auth-title">Registro de Autoridades</h2>
+
+            <form id="registerForm" class="auth-form">
+                <div id="errorContainer"></div>
+
+                <div class="form-group">
+                    <label class="form-label">Nombre completo</label>
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="Ingrese su nombre completo"
+                        required
+                        class="form-input"
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Correo electrónico institucional</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Ingrese su correo electrónico institucional"
+                        required
+                        class="form-input"
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Teléfono</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="Ingrese su teléfono"
+                        class="form-input"
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Contraseña</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Cree una contraseña"
+                        required
+                        class="form-input"
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Número de identificación institucional</label>
+                    <input
+                        type="text"
+                        id="badgeNumber"
+                        placeholder="Ingrese su número de identificación"
+                        required
+                        class="form-input"
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Institución</label>
+                    <select id="institution" required class="form-select">
+                        <option value="">Seleccione su institución</option>
+                        <option value="policia">Policía Nacional del Perú</option>
+                        <option value="serenazgo">Serenazgo Municipal</option>
+                        <option value="bomberos">Cuerpo de Bomberos</option>
+                        <option value="defensa_civil">Defensa Civil</option>
+                        <option value="municipalidad">Municipalidad</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="registerBtn" class="btn btn-blue auth-submit">
+                    Registrarse
+                </button>
+
+                <p class="auth-footer-text">
+                    ¿Ya tienes una cuenta? <a href="login-autoridad.html" class="auth-link">Inicia sesión</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/app.js"></script>
+    <script>
+      auth.redirectIfLoggedIn();
+
+      document.getElementById('registerForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const fullName = document.getElementById('fullName').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+        const password = document.getElementById('password').value;
+        const badgeNumber = document.getElementById('badgeNumber').value;
+        const institution = document.getElementById('institution').value;
+        const registerBtn = document.getElementById('registerBtn');
+        const errorContainer = document.getElementById('errorContainer');
+
+        errorContainer.innerHTML = '';
+
+        if (!validate.required(fullName)) {
+          ui.showError('El nombre completo es requerido', errorContainer);
+          return;
+        }
+
+        if (!validate.email(email)) {
+          ui.showError('Por favor ingresa un email válido', errorContainer);
+          return;
+        }
+
+        if (!validate.password(password)) {
+          ui.showError('La contraseña debe tener al menos 6 caracteres', errorContainer);
+          return;
+        }
+
+        if (!validate.required(badgeNumber)) {
+          ui.showError('El número de identificación es requerido', errorContainer);
+          return;
+        }
+
+        if (!validate.required(institution)) {
+          ui.showError('Debe seleccionar una institución', errorContainer);
+          return;
+        }
+
+        ui.showLoading(registerBtn);
+
+        try {
+          const response = await api.post('/auth/register-authority', {
+            fullName,
+            email,
+            password,
+            phone: phone || undefined,
+            badgeNumber,
+            institution
+          });
+
+          if (response.success) {
+            auth.saveAuth(response.data.user);
+            window.location.href = 'dashboard.html';
+          }
+        } catch (error) {
+          ui.showError(error.message || 'Error al registrar', errorContainer);
+        } finally {
+          ui.hideLoading(registerBtn);
+        }
+      });
+    </script>
+</body>
+</html>
